@@ -17,9 +17,7 @@ temporary=$(mktemp -d)
 trap 'rm -rf "$temporary"' EXIT
 destination=${1:-}
 if [ -z "$destination" ]; then
-    (cd "$repo" && cargo metadata --locked --format-version 1 --no-deps) > "$temporary/workspace.json"
-    target_directory=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["target_directory"])' \
-        < "$temporary/workspace.json")
+    target_directory=$("$repo/scripts/pinned-jackstay.sh" target)
     destination="$target_directory/debug"
 fi
 mkdir -p "$destination"
