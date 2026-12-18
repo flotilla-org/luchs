@@ -1,3 +1,5 @@
+> **This repository has moved into the flotilla monorepo, as `luchs/` in [flotilla-org/flotilla](https://github.com/flotilla-org/flotilla/tree/main/luchs).** Open pull requests there; pushes here are refused. Issues stay here for now.
+
 # Luchs
 
 Luchs is a page viewer that publishes frames as a Jackstay source. Its Rust core
